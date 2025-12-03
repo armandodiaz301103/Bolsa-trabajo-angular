@@ -1,0 +1,69 @@
+<div class="buscador">
+  <form (ngSubmit)="buscarVacantes()">
+    <h2>Encuentra tu próximo empleo</h2>
+
+    <input
+      type="text"
+      name="puesto"
+      placeholder="Puesto o palabra clave"
+      [(ngModel)]="busqueda.puesto"
+      title="Escribe el puesto que deseas buscar"
+      required
+      ngModel
+    />
+
+    <select
+      name="categoria"
+      [(ngModel)]="busqueda.categoria"
+      title="Selecciona la categoría del empleo"
+      ngModel
+    >
+      <option value="">Categoría</option>
+      <option value="ti">Tecnología</option>
+      <option value="ventas">Ventas</option>
+      <option value="administracion">Administración</option>
+    </select>
+
+    <input
+      type="text"
+      name="ciudad"
+      placeholder="Ciudad o colonia"
+      [(ngModel)]="busqueda.ciudad"
+      title="Introduce tu ciudad o colonia"
+      ngModel
+    />
+
+    <input
+      type="date"
+      name="fechaEntrevista"
+      title="Selecciona la fecha de tu entrevista"
+      ngModel
+    />
+
+    <button type="submit">Buscar</button>
+  </form>
+
+  <div class="resultados-vacantes">
+    <h2>Vacantes Disponibles</h2>
+
+    <div *ngIf="vacantes.length > 0">
+      <div class="card" *ngFor="let vacante of vacantes">
+        <h3>{{ vacante.puesto }}</h3>
+        <p><strong>Empresa:</strong> {{ vacante.empresa }}</p>
+        <p><strong>Categoría:</strong> {{ vacante.categoria }}</p>
+        <p><strong>Ubicación:</strong> {{ vacante.ubicacion }}</p>
+        <p><strong>Fecha límite:</strong> {{ vacante.fecha_lp }}</p>
+        <p><strong>Descripción:</strong> {{ vacante.descripcion }}</p>
+      </div>
+    </div>
+
+    <!-- Si NO hay vacantes -->
+    <p *ngIf="vacantes.length === 0 && busquedaRealizada">
+      {{ mensajeResultado }}
+    </p>
+
+    <p *ngIf="vacantes.length === 0 && !busquedaRealizada">
+      Ingresa tus criterios de búsqueda para ver las vacantes.
+    </p>
+  </div>
+</div>

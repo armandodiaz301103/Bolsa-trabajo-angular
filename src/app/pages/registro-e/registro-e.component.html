@@ -1,0 +1,54 @@
+<div class="form-container">
+  <h2>Registrar Nueva Vacante</h2>
+
+  <form (ngSubmit)="registrarVacante()">
+
+    <div class="campo">
+      <label>Empresa</label>
+      <input type="text" name="empresa" [(ngModel)]="vacante.empresa" required>
+    </div>
+
+    <div class="campo">
+      <label>Puesto</label>
+      <input type="text" name="puesto" [(ngModel)]="vacante.puesto" required>
+    </div>
+
+    <div class="campo">
+      <label>Categoría</label>
+      <input type="text" name="categoria" [(ngModel)]="vacante.categoria" required>
+    </div>
+
+    <div class="campo">
+      <label>Ubicación</label>
+      <input type="text" name="ubicacion" [(ngModel)]="vacante.ubicacion" required>
+    </div>
+
+    <div class="campo">
+      <label>Salario</label>
+      <input type="number" name="salario" [(ngModel)]="vacante.salario" required>
+    </div>
+
+    <div class="campo">
+      <label>Fecha Límite (dd/mm/aaaa)</label>
+      <input type="date" name="fechaLimite" [(ngModel)]="vacante.fechaLimite" required>
+    </div>
+
+    <div class="campo">
+      <label>Descripción</label>
+      <textarea
+        name="descripcion"
+        rows="5"
+        [(ngModel)]="vacante.descripcion"
+        required>
+      </textarea>
+    </div>
+
+    <button class="boton" type="submit">
+      Registrar Vacante
+    </button>
+  </form>
+
+  <button class="botonB" routerLink="/">
+    Regresar al Inicio
+  </button>
+</div>

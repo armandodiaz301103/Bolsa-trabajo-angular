@@ -1,0 +1,33 @@
+.carrusel {
+  overflow: hidden;
+  width: 100%; 
+  border: 1px solid #ccc;
+}
+
+.slide-track {
+  display: flex;
+  width: calc(200px * 6); 
+  animation: scroll 10s linear infinite;
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: 200px;
+  text-align: center;
+  margin-right: 20px;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+}
+
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

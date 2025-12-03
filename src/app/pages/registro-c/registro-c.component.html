@@ -1,0 +1,55 @@
+<div class="form-container">
+  <h2>Crea tu Perfil</h2>
+
+  <form (ngSubmit)="registrarCandidato()">
+    <div class="campo">
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" name="nombre" [(ngModel)]="candidato.nombre" required />
+    </div>
+
+    <div class="campo">
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" [(ngModel)]="candidato.email" required />
+    </div>
+
+    <div class="campo">
+      <label for="telefono">Teléfono</label>
+      <input type="tel" id="telefono" name="telefono" [(ngModel)]="candidato.telefono" required />
+    </div>
+
+    <div class="campo">
+      <label for="categoria">Área de interés</label>
+      <input type="text" id="categoria" name="categoria" [(ngModel)]="candidato.categoria" required />
+    </div>
+
+    <div class="campo">
+      <label for="fechaDisponibilidad">Disponibilidad (dd/mm/aaaa)</label>
+      <input
+        type="date"
+        id="fechaDisponibilidad"
+        name="fechaDisponibilidad"
+        [(ngModel)]="candidato.fechaDisponibilidad"
+        required
+      />
+    </div>
+
+    <div class="campo">
+      <label for="descripcion">Sobre ti</label>
+      <textarea
+        id="descripcion"
+        name="descripcion"
+        rows="5"
+        [(ngModel)]="candidato.descripcion"
+        required
+      ></textarea>
+    </div>
+
+    <button class="boton" type="submit">Registrar Perfil</button>
+  </form>
+
+  <br />
+
+  <button class="boton" (click)="volverInicio()">
+    Regresar al Inicio
+  </button>
+</div>
